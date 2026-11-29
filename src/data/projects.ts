@@ -16,10 +16,12 @@ export const PROJECTS: Project[] = [
 - Vivi passed **51 of 52 cases** across 46 text and six recorded voice scenarios. The remaining case exposed a Bangalore/Bengaluru naming mismatch that excluded a valid result.
 
 [Try Vivi](https://conversational-commercial-vehicle-search.onrender.com/) · [Read the evaluation](https://github.com/KayvanShah1/conversational-commercial-vehicle-search/blob/main/docs/EVALUATION.md)`,
+		isExpanded: true,
 	},
 	{
 		id: "gridledger",
 		title: "GridLedger: Renewable Curtailment Platform",
+		period: { start: "Jan 2026" },
 		tags: ["Energy", "Data Engineering", "Analytics"],
 		skills: ["Python", "Polars", "BigQuery", "dbt", "Dagster", "GCP"],
 		summary:
@@ -29,6 +31,7 @@ export const PROJECTS: Project[] = [
 - Built Python connectors to discover ONS datasets, archive the source files in GCS, normalize them to Parquet, and load BigQuery. Cloud SQL records which resources have already been processed.
 - Modeled curtailment at **30-minute intervals**. The reference-generation assumption and conversion from power to MWh are explicit, so plant and regional estimates can be compared on the same basis.
 - Simulated **2-, 4-, 8-, and 12-hour batteries**, carrying state of charge from one interval to the next. The outputs show recovered energy, utilization, and stretches when there was too little surplus to serve a load.`,
+		isExpanded: true,
 	},
 	{
 		id: "settlesentry",
@@ -44,6 +47,7 @@ export const PROJECTS: Project[] = [
 - Used LangGraph to track the verified account, amount, and confirmation. Each tool checks the current state before it can disclose a balance or call the simulated payment API.
 - Compared four versions of the same workflow, from fixed rules through model-directed tool calls. Keeping the scenarios constant let me compare the effect of giving the model more control.
 - Across **15 simulated scenarios**, the evaluation recorded no private-data disclosures or premature payment calls. Completed conversations averaged **8.6 turns** and **74 seconds**.`,
+		isExpanded: true,
 	},
 	{
 		id: "b2b-ecommerce-data-platform",
@@ -57,6 +61,7 @@ export const PROJECTS: Project[] = [
 
 - Processed **10M+ rows across nine datasets**. Watermarks select what changed, manifests record the inputs, and checkpoints let a failed run resume. Writes are idempotent, including when an input arrives twice.
 - Used Dagster to orchestrate the loads and dbt to turn source records into sales, product, customer, and funnel models in DuckDB/MotherDuck. Warehouse checks catch inconsistent records before they reach reporting.`,
+		isExpanded: false,
 	},
 	{
 		id: "btm-bess-market-optimizer",
@@ -73,6 +78,7 @@ export const PROJECTS: Project[] = [
 - Compared reserve prices and activation scenarios. Adding mFRR paid off under low activation. More frequent calls used energy the factory needed later, making FCR-N alone more valuable in the base and high-activation cases.
 
 [Explore the dispatch dashboard](https://btm-bess-market-optimizer.onrender.com/)`,
+		isExpanded: false,
 	},
 	{
 		id: "climate-transition-risk",
@@ -86,6 +92,7 @@ export const PROJECTS: Project[] = [
 
 - The design combines exact policy-term matches, semantic retrieval, metadata filters, and reranking before an agent extracts structured indicators from the selected passages.
 - Deterministic scoring rules turn those indicators into a rating. The design retains the passages, extracted values, and scoring history so a reviewer can revisit a decision when a policy changes.`,
+		isExpanded: false,
 	},
 	{
 		id: "electric-mobility-intelligence",
@@ -98,6 +105,7 @@ export const PROJECTS: Project[] = [
 
 - Used PySpark and dbt to build incremental fact and dimension tables in Delta Lake. Partitioning and Z-Ordering support repeated queries over trips and charging activity.
 - Assigned H3 cells to trip coordinates so analysts could compare areas without querying individual GPS points. Tableau dashboards use the curated models for fleet efficiency, charger utilization, and trip behavior.`,
+		isExpanded: false,
 	},
 	{
 		id: "bfsi-reputation-intelligence",
@@ -112,11 +120,12 @@ export const PROJECTS: Project[] = [
 
 - Normalized source records, removed duplicates, and filtered for relevance. Clear cases follow explicit classification rules, with an optional language-model step for ambiguous mentions.
 - Each retained record carries its driver, sentiment, and audit fields into Parquet. In Streamlit a reviewer can start with a chart, narrow it by source or theme, and read the evidence behind the count.`,
+		isExpanded: false,
 	},
 	{
 		id: "coretrail",
 		title: "CoreTrail",
-		period: { start: "Oct 2026", end: "Nov 2026" },
+		period: { start: "Oct 2026" },
 		tags: ["Education", "Frontend"],
 		skills: ["Jekyll", "Markdown", "GitHub Pages"],
 		link: "https://kayvanshah1.github.io/coretrail/",
@@ -125,6 +134,7 @@ export const PROJECTS: Project[] = [
 
 - Organized lessons by subject across SQL, data engineering, machine learning, AI, and software engineering. I keep the question with the explanation so I can revisit the reasoning before the next interview.
 - Built the handbook in Jekyll and publish it to GitHub Pages. The same lessons work on a phone for a quick review and on a desktop for a longer session.`,
+		isExpanded: false,
 	},
 	{
 		id: "neuromorph-tree",
@@ -140,6 +150,7 @@ export const PROJECTS: Project[] = [
 - Published the TypeScript package so this React site and the standalone demo use the same engine. The portfolio initializes it when the hero mounts and releases it when the component unmounts.
 
 [Interact with the tree](https://kayvanshah1.github.io/luminous-grove/)`,
+		isExpanded: true,
 	},
 	{
 		id: "mediflow",
@@ -153,13 +164,12 @@ export const PROJECTS: Project[] = [
 
 - Airflow runs separate ingestion jobs for claims and providers and coordinates them through a master DAG. Snowflake stores the staged data.
 - dbt builds claim and admission facts, patient and provider dimensions, and separate marts for cost of care, utilization, and readmissions. Schema and SQL tests check the modeled tables before analysis.`,
+		isExpanded: false,
 	},
 	{
 		id: "taskaza",
 		title: "Taskaza",
-		period: {
-			start: "Aug 2025",
-		},
+		period: { start: "Aug 2025", end: "Oct 2025" },
 		link: "https://github.com/KayvanShah1/taskaza",
 		skills: [
 			"Personal Project",
@@ -183,7 +193,7 @@ export const PROJECTS: Project[] = [
 
 - The conversational AskBar uses FastMCP and OpenRouter to call task operations exposed by a FastAPI backend. Related-task lookup helps resolve which task a request refers to.
 - Implemented per-user API keys, JWT authentication, and a PostgreSQL data layer. The REST endpoints can also be exercised directly through the [API documentation](https://taskaza.onrender.com/docs).`,
-		isExpanded: true,
+		isExpanded: false,
 	},
 	{
 		id: "kayvanshah1dotgithubdotio",
@@ -213,6 +223,7 @@ export const PROJECTS: Project[] = [
 
 [Portfolio source](https://github.com/KayvanShah1/KayvanShah1.github.io)`,
 		logo: "https://kayvanshah1.github.io/dark-logo/favicon-32x32.png",
+		isExpanded: false,
 	},
 	{
 		id: "google-workspace-token-activity-audit-pipeline",
@@ -228,6 +239,7 @@ export const PROJECTS: Project[] = [
 - Each feed maintains its own cursor. Parallel workers reread overlapping windows for token, login, SAML, admin, and Drive activity, while snapshots record exactly what each run fetched.
 - Polars normalizes the events and expands token scopes. Dagster loads the processed records into DuckDB/MotherDuck and triggers incremental dbt models for investigative queries.
 - The pipeline handled **over a million events across five feeds**. Per-run state and snapshots make it possible to trace a missing event back through collection, processing, and loading.`,
+		isExpanded: false,
 	},
 	{
 		id: "drive-access-analysis",
@@ -242,6 +254,7 @@ export const PROJECTS: Project[] = [
 
 - Mapped files, folders, shared drives, principals, and roles. Worked through direct grants and inherited permissions, including how shared-drive ownership changes the analysis.
 - Documented access scenarios and threat models so a reviewer can explain which grant makes a file accessible and where to investigate an unexpected result.`,
+		isExpanded: false,
 	},
 	{
 		id: "real-time-event-stream-processing-pipeline",
@@ -268,6 +281,7 @@ export const PROJECTS: Project[] = [
 
 - Persisted timestamped readings in JSONL and used a heap to restore chronological order during replay. Tracking reprocessed events prevents a second replay from counting the same observation twice.
 - Injected missing and out-of-range readings to exercise recovery. The simulator can generate synthetic values for gaps, so reconstructed data can be evaluated separately from the original observations.`,
+		isExpanded: false,
 	},
 	{
 		id: "transaction-anomaly-detection",
@@ -299,6 +313,7 @@ export const PROJECTS: Project[] = [
 - Normalized transaction features and used bootstrapped undersampling to address class imbalance. Compared random forests, gradient boosting, and XGBoost with MLflow. Gradient boosting reached **0.91 F-beta** in the project evaluation.
 - Versioned data and pipeline stages with DVC, packaged the workflow in Docker, and exposed inference through FastAPI. A change to preprocessing or training can be traced to the resulting model.`,
 		// "description": "Designed a real-time anomaly detection system to flag suspicious financial transactions, combining scalable data engineering with production-grade ML.\n\n* **Streaming Pipeline** - Built end-to-end ingestion and detection workflow (~1M+ tx/day) with deduplication, replay handling, and class balancing.\n* **Risk Scoring Service** - Deployed FastAPI microservice delivering explainable predictions (85% recall) using statistical features + ML models (XGBoost, logistic regression).\n* **MLOps + Reliability** - Tracked experiments in MLflow, versioned data/models with DVC, packaged in Docker, and deployed via AWS Lambda for reproducibility and scalability.\n* **Monitoring & Dashboards** - Integrated alerts and dashboards to reduce manual fraud reviews by 30%."
+		isExpanded: false,
 	},
 	{
 		id: "productivity-caffeine-sleep",
@@ -313,6 +328,7 @@ export const PROJECTS: Project[] = [
 		tags: ["Research", "Analytics"],
 		summary:
 			"A USC survey study of how caffeine, physical activity, and sleep relate to self-reported productivity.",
+		isExpanded: false,
 	},
 	{
 		id: "onenet-1d-unet",
@@ -328,6 +344,7 @@ export const PROJECTS: Project[] = [
 - Compared variants against U-Net baselines on segmentation datasets. On the MSD Heart task, we retained comparable accuracy with **47% fewer parameters**. The trade-off depended on how much wider spatial context the task required.
 
 [Read the paper](https://arxiv.org/abs/2411.09838) · [Watch the presentation](https://www.youtube.com/watch?v=ufhQdo-_Hh4)`,
+		isExpanded: false,
 	},
 	{
 		id: "steam-sales-analysis",
@@ -351,6 +368,7 @@ export const PROJECTS: Project[] = [
 		],
 		tags: ["Data Engineering", "Analytics"],
 		summary: "A reusable pipeline that joins Steam catalog data with SteamSpy estimates for game-market analysis.",
+		isExpanded: false,
 	},
 	{
 		id: "unifaq-llm-faq",
@@ -364,6 +382,7 @@ export const PROJECTS: Project[] = [
 		skills: ["NLP", "PyTorch", "LLM", "Python", "Web Scraping"],
 		tags: ["AI", "NLP"],
 		summary: "Generating graduate admissions FAQs from the requirements each university actually publishes.",
+		isExpanded: false,
 	},
 	{
 		id: "virtuta-ai-ta",
@@ -393,6 +412,7 @@ export const PROJECTS: Project[] = [
 
 [![YouTube Presentation](https://img.shields.io/badge/YouTube-Presentation-FF0000?logo=youtube&logoColor=white)](https://www.youtube.com/watch?v=zmJYuHgZtFs) ![Course Project](https://img.shields.io/badge/USC-DSCI%20560%20Project-maroon)
 		`,
+		isExpanded: false,
 	},
 	{
 		id: "yelpr8-recommender",
@@ -406,6 +426,7 @@ export const PROJECTS: Project[] = [
 		skills: ["PySpark", "Data Mining", "Python", "Machine Learning"],
 		tags: ["Data Engineering", "ML", "Analytics"],
 		summary: "A hybrid recommender that predicts how a Yelp user would rate a business.",
+		isExpanded: false,
 	},
 	{
 		id: "quizgenie-ai-quiz",
@@ -419,6 +440,7 @@ export const PROJECTS: Project[] = [
 		skills: ["GCP", "NLP", "Python", "LLM", "Data Engineering", "MLOps"],
 		tags: ["AI", "NLP", "Data Engineering"],
 		summary: "Practice quizzes and answer explanations generated from the PDF a student is studying.",
+		isExpanded: false,
 	},
 	{
 		id: "hmm-pos-tagging",
@@ -432,6 +454,7 @@ export const PROJECTS: Project[] = [
 
 - Implemented both greedy and Viterbi decoding so they could share the same transition and emission estimates.
 - Evaluated tag accuracy on held-out text and compared the standard model with an adversarially trained variant. Keeping the dataset and decoder explicit made the experiments reproducible.`,
+		isExpanded: false,
 	},
 	{
 		id: "static-analysis-llm",
@@ -446,6 +469,7 @@ export const PROJECTS: Project[] = [
 		skills: ["NLP", "PyTorch", "Python", "LLM", "Data Analysis", "Machine Learning"],
 		summary:
 			"A USC experiment on whether compiler and linter feedback can improve the code a language model generates.",
+		isExpanded: false,
 	},
 	{
 		id: "personalized-email-gen",
@@ -471,6 +495,7 @@ export const PROJECTS: Project[] = [
 		],
 		tags: ["AI", "Frontend", "Backend", "Full Stack"],
 		summary: "A prompt-based email drafting app with a React interface and a serverless Python backend.",
+		isExpanded: false,
 	},
 	{
 		id: "landmark-classification",
@@ -483,6 +508,7 @@ export const PROJECTS: Project[] = [
 		skills: ["TensorFlow", "Python", "CNN", "Computer Vision", "Deep Learning"],
 		tags: ["Deep Learning", "Computer Vision"],
 		summary: "One image model predicts both the landmark in a photo and the broader category it belongs to.",
+		isExpanded: false,
 	},
 	{
 		id: "firebase-emulator",
@@ -496,6 +522,7 @@ export const PROJECTS: Project[] = [
 
 - Mapped root paths to collections and used nested updates and upserts for child paths. Implemented reads, writes, updates, and deletes through FastAPI and the asynchronous Motor client.
 - Added ordering by key, value, or child, along with range, equality, and limit filters. Docker Compose, API documentation, and endpoint checks let another developer run and inspect the same behavior.`,
+		isExpanded: false,
 	},
 	{
 		id: "carbon-market-trading",
@@ -510,6 +537,7 @@ export const PROJECTS: Project[] = [
 - Bridged GCP Pub/Sub to AWS SNS/SQS through Cloud Functions. Lambda decoded events, S3 retained the raw messages, and DynamoDB held operational state for fast lookups.
 - Tracked event identities and instrument sequence numbers so retries would not count a trade twice and gaps could be investigated. Failed messages could be replayed from the archive.
 - Combined CME carbon futures with commodity and market indicators to prepare features for the pricing workflow.`,
+		isExpanded: false,
 	},
 	{
 		id: "greenfield-datacenter",
@@ -522,6 +550,7 @@ export const PROJECTS: Project[] = [
 		tags: ["Data Engineering", "Analytics"],
 		skills: ["GeoPandas", "Folium", "Python", "Geospatial Analysis", "ETL"],
 		summary: "Map-based screening of potential data-center sites across more than four cities.",
+		isExpanded: false,
 	},
 	{
 		id: "thomasnet-scraper",
@@ -535,6 +564,7 @@ export const PROJECTS: Project[] = [
 		skills: ["Python", "Web Scraping", "ETL", "Data Engineering"],
 		tags: ["Data Engineering"],
 		summary: "A command-line tool that turns Thomasnet supplier searches into cleaned CSV files.",
+		isExpanded: false,
 	},
 	{
 		id: "commonlit-rating",
@@ -547,6 +577,7 @@ export const PROJECTS: Project[] = [
 		period: { start: "May 2021", end: "Jul 2021" },
 		skills: ["Python", "TensorFlow", "RoBERTa", "Ensemble Learning", "NLP"],
 		tags: ["Deep Learning", "NLP", "Analytics"],
+		isExpanded: false,
 	},
 	{
 		id: "social-media-comment-classification",
@@ -570,6 +601,7 @@ export const PROJECTS: Project[] = [
 		],
 		tags: ["NLP", "Deep Learning", "Analytics"],
 		summary: "Multilingual toxicity classification for discussion comments, trained from English-labeled examples.",
+		isExpanded: false,
 	},
 	{
 		id: "ml-billing-inventory",
@@ -583,6 +615,7 @@ export const PROJECTS: Project[] = [
 		tags: ["Computer Vision", "Deep Learning", "Full Stack", "IoT"],
 		summary:
 			"A camera-equipped shopping cart that builds the bill as items are scanned and updates the retailer’s inventory.",
+		isExpanded: false,
 	},
 	{
 		id: "wheelchair-vision-assist",
@@ -600,6 +633,7 @@ export const PROJECTS: Project[] = [
 		tags: ["Computer Vision", "Deep Learning", "IoT"],
 		summary:
 			"Hands-free wheelchair control using eye and facial movements, with gaze inference running on a Raspberry Pi.",
+		isExpanded: false,
 	},
 	{
 		id: "automated-irrigation",
@@ -612,5 +646,6 @@ export const PROJECTS: Project[] = [
 		skills: ["Python", "Machine Learning", "Arduino", "C/C++"],
 		tags: ["IoT", "ML"],
 		summary: "An Arduino irrigation prototype that adjusts watering from soil and temperature readings.",
+		isExpanded: false,
 	},
 ];
