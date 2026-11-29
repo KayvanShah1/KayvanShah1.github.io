@@ -16,7 +16,7 @@ export const PROJECTS: Project[] = [
 - Vivi passed **51 of 52 cases** across 46 text and six recorded voice scenarios. The remaining case exposed a Bangalore/Bengaluru naming mismatch that excluded a valid result.
 
 [Try Vivi](https://conversational-commercial-vehicle-search.onrender.com/) · [Read the evaluation](https://github.com/KayvanShah1/conversational-commercial-vehicle-search/blob/main/docs/EVALUATION.md)`,
-		isExpanded: true,
+		isExpanded: false,
 	},
 	{
 		id: "gridledger",
@@ -31,7 +31,7 @@ export const PROJECTS: Project[] = [
 - Built Python connectors to discover ONS datasets, archive the source files in GCS, normalize them to Parquet, and load BigQuery. Cloud SQL records which resources have already been processed.
 - Modeled curtailment at **30-minute intervals**. The reference-generation assumption and conversion from power to MWh are explicit, so plant and regional estimates can be compared on the same basis.
 - Simulated **2-, 4-, 8-, and 12-hour batteries**, carrying state of charge from one interval to the next. The outputs show recovered energy, utilization, and stretches when there was too little surplus to serve a load.`,
-		isExpanded: true,
+		isExpanded: false,
 	},
 	{
 		id: "settlesentry",
@@ -47,7 +47,7 @@ export const PROJECTS: Project[] = [
 - Used LangGraph to track the verified account, amount, and confirmation. Each tool checks the current state before it can disclose a balance or call the simulated payment API.
 - Compared four versions of the same workflow, from fixed rules through model-directed tool calls. Keeping the scenarios constant let me compare the effect of giving the model more control.
 - Across **15 simulated scenarios**, the evaluation recorded no private-data disclosures or premature payment calls. Completed conversations averaged **8.6 turns** and **74 seconds**.`,
-		isExpanded: true,
+		isExpanded: false,
 	},
 	{
 		id: "b2b-ecommerce-data-platform",
@@ -150,7 +150,7 @@ export const PROJECTS: Project[] = [
 - Published the TypeScript package so this React site and the standalone demo use the same engine. The portfolio initializes it when the hero mounts and releases it when the component unmounts.
 
 [Interact with the tree](https://kayvanshah1.github.io/luminous-grove/)`,
-		isExpanded: true,
+		isExpanded: false,
 	},
 	{
 		id: "mediflow",

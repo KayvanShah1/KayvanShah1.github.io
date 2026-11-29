@@ -45,7 +45,7 @@ export const EXPERIENCES: Experience[] = [
 				skills: ["GCP", "Data Engineering", "RAG", "LLMs", "Python", "Machine Learning", "AWS", "ETL"],
 			},
 		],
-		isCurrentEmployer: true,
+		isCurrentEmployer: false,
 	},
 	{
 		id: "usc-isi",
@@ -59,7 +59,7 @@ export const EXPERIENCES: Experience[] = [
 				employmentPeriod: { start: "Feb 2025", end: "Feb 2026" },
 				location: "Marina del Rey, CA (Remote)",
 				employmentType: "Volunteer",
-				isExpanded: true,
+				isExpanded: false,
 				icon: "code",
 				description: `A researcher asking about “the last run” is referring to a particular cell, its code, and its output. I made that execution history available to the assistant so it could distinguish runs and answer follow-up questions in context.
 
